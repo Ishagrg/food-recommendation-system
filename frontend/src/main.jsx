@@ -1,4 +1,3 @@
-import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import '@fontsource-variable/bricolage-grotesque';
@@ -7,12 +6,12 @@ import './index.css';
 import App from './App.jsx';
 import { AuthProvider } from './AuthContext.jsx';
 
+// React's StrictMode is left out on purpose: during development it loads everything twice,
+// which would double our paid Google requests.
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <App />
-      </AuthProvider>
-    </BrowserRouter>
-  </StrictMode>,
+  <BrowserRouter>
+    <AuthProvider>
+      <App />
+    </AuthProvider>
+  </BrowserRouter>,
 );

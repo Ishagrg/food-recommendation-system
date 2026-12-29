@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { authRoutes } from './routes/auth.js';
+import { dishRoutes } from './routes/dishes.js';
 import { userRoutes } from './routes/users.js';
 
 export const app = express();
@@ -21,6 +22,7 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/dishes', dishRoutes);
 
 // No route matched.
 app.use((req, res) => {

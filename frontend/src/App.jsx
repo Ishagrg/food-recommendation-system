@@ -3,6 +3,8 @@ import { useAuth } from './AuthContext.jsx';
 import Header from './components/Header.jsx';
 import Loading from './components/Loading.jsx';
 import Message from './components/Message.jsx';
+import Dish from './pages/Dish.jsx';
+import Dishes from './pages/Dishes.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Taste from './pages/Taste.jsx';
@@ -21,7 +23,7 @@ function LoggedOut() {
 }
 
 export default function App() {
-  const { loading, error } = useAuth();
+  const { user, loading, error } = useAuth();
 
   return (
     <>
@@ -43,6 +45,11 @@ export default function App() {
             </Route>
             <Route element={<LoggedIn />}>
               <Route path="/taste" element={<Taste />} />
+              <Route
+                path="/dishes"
+                element={user?.tastes ? <Dishes /> : <Navigate to="/taste" replace />}
+              />
+              <Route path="/dishes/:id" element={<Dish />} />
             </Route>
             <Route path="*" element={<Navigate to="/login" replace />} />
           </Routes>
