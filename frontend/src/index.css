@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+/* Design colours and fonts. Tailwind turns each one into classes,
+   for example --color-page becomes bg-page and text-page. */
+@theme {
+  --color-page: #f7f8f5;
+  --color-card: #ffffff;
+  --color-ink: #1c1c1e;
+  --color-muted: #5f6063;
+  --color-line: #e3e5df;
+
+  /* Taste colours: only for taste information, never as decoration. */
+  --color-spicy: #e5383b;
+  --color-sweet: #f28ab2;
+  --color-salty: #2f6fde;
+  --color-sour: #b7d43a;
+
+  --font-heading: 'Bricolage Grotesque Variable', sans-serif;
+  --font-body: 'Figtree Variable', sans-serif;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
