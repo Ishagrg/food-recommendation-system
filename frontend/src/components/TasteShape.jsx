@@ -5,6 +5,7 @@ import { useAnimatedTastes } from './useAnimatedTastes.js';
 // Draws taste scores as a soft four-point shape.
 // - compareWith: a second set of scores, drawn on top as a dotted outline
 // - showNames: writes each taste name next to its point
+// - label: the text for screen readers. Use "" when the shape is only decoration
 // - nameSize: use a bigger number when the shape itself is small, so the names stay readable
 export default function TasteShape({
   tastes,
@@ -26,6 +27,7 @@ export default function TasteShape({
       viewBox={`${-halfWidth} ${-halfHeight} ${halfWidth * 2} ${halfHeight * 2}`}
       className={className}
       role="img"
+      aria-hidden={label === ''}
       aria-label={label ?? `Taste: ${describeTastes(tastes)}`}
     >
       {TASTES.map(({ key, color }, i) => (

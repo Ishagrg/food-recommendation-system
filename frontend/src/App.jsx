@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { useAuth } from './AuthContext.jsx';
 import Header from './components/Header.jsx';
@@ -30,6 +30,11 @@ export default function App() {
   const { user, loading, error } = useAuth();
   // The last restaurant search. It lives only in memory, because Google does not allow us to store it.
   const [search, setSearch] = useState(null);
+
+  // Forget the search after logging out, so the next person cannot see it.
+  useEffect(() => {
+    if (!user) setSearch(null);
+  }, [user]);
 
   return (
     <>
