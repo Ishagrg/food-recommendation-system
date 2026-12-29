@@ -61,6 +61,13 @@ h3 {
   cursor: not-allowed;
 }
 
+.text-link {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* Taste slider: a thick bar filled with the taste colour and a large dark handle. */
 .taste-slider {
   width: 100%;

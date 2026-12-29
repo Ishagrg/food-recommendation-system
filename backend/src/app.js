@@ -1,7 +1,12 @@
 import express from 'express';
 import cors from 'cors';
+import { authRoutes } from './routes/auth.js';
+import { userRoutes } from './routes/users.js';
 
 export const app = express();
+
+// Render puts one proxy in front of the app. This gives the rate limiter the real visitor address.
+app.set('trust proxy', 1);
 
 // Only our own frontend may call this API from a browser.
 app.use(cors({ origin: process.env.FRONTEND_URL }));
@@ -13,6 +18,9 @@ app.use(express.json());
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
+
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 
 // No route matched.
 app.use((req, res) => {
