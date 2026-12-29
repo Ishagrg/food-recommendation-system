@@ -61,16 +61,26 @@ async function getPhoto(photo, maxWidthPx) {
 }
 
 // The fields every restaurant card needs.
-const CARD_FIELDS = ['id', 'displayName', 'location', 'rating', 'userRatingCount', 'photos', 'attributions'];
+const CARD_FIELDS = ['id', 'displayName', 'rating', 'userRatingCount', 'photos', 'attributions'];
 
-async function toCard(place) {
+// The extra fields for the restaurant page. Reviews are the most expensive
+// field, so we ask for them only when a restaurant is opened.
+const PAGE_FIELDS = [
+  ...CARD_FIELDS,
+  'formattedAddress',
+  'googleMapsUri',
+  'regularOpeningHours.openNow',
+  'regularOpeningHours.weekdayDescriptions',
+  'reviews',
+];
+
+async function toCard(place, photoWidth = 800) {
   return {
     placeId: place.id,
     name: place.displayName?.text,
-    location: { lat: place.location.latitude, lng: place.location.longitude },
     rating: place.rating ?? null,
     ratingCount: place.userRatingCount ?? 0,
-    photo: await getPhoto(place.photos?.[0], 800),
+    photo: await getPhoto(place.photos?.[0], photoWidth),
     attributions: place.attributions ?? [],
   };
 }
@@ -93,7 +103,7 @@ export async function searchRestaurants(searchPhrase, center, radiusKm) {
   const lngStep = latStep / Math.cos((center.lat * Math.PI) / 180);
 
   const { places = [] } = await callGoogle('places:searchText', {
-    fields: CARD_FIELDS.map((field) => `places.${field}`),
+    fields: ['location', ...CARD_FIELDS].map((field) => `places.${field}`),
     body: {
       textQuery: searchPhrase,
       pageSize: RESULTS,
@@ -105,5 +115,35 @@ export async function searchRestaurants(searchPhrase, center, radiusKm) {
       },
     },
   });
-  return Promise.all(places.map(toCard));
+  return Promise.all(
+    places.map(async (place) => ({
+      ...(await toCard(place)),
+      location: { lat: place.location.latitude, lng: place.location.longitude },
+    })),
+  );
+}
+
+// One restaurant for the favourites page.
+export async function getRestaurantCard(placeId) {
+  return toCard(await callGoogle(`places/${placeId}`, { fields: CARD_FIELDS }));
+}
+
+// Everything for the restaurant page.
+export async function getRestaurantPage(placeId) {
+  const place = await callGoogle(`places/${placeId}`, { fields: PAGE_FIELDS });
+  return {
+    ...(await toCard(place, 1600)),
+    address: place.formattedAddress ?? null,
+    googleMapsUrl: place.googleMapsUri,
+    openNow: place.regularOpeningHours?.openNow ?? null,
+    openingHours: place.regularOpeningHours?.weekdayDescriptions ?? [],
+    reviews: (place.reviews ?? []).map((review) => ({
+      author: review.authorAttribution,
+      rating: review.rating,
+      text: review.text?.text ?? '',
+      when: review.relativePublishTimeDescription,
+      googleMapsUrl: review.googleMapsUri,
+      reportUrl: review.flagContentUri,
+    })),
+  };
 }

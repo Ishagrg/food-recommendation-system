@@ -14,17 +14,15 @@ export default function RestaurantPhoto({ photo, name }) {
 
   return (
     <figure>
-      <img src={photo.url} alt={name} loading="lazy" className="aspect-4/3 w-full object-cover" />
-      {photo.authors.length > 0 && (
-        <figcaption className="relative z-10 px-5 pt-3 text-sm text-muted">
-          Photo:{' '}
-          {photo.authors.map((author) => (
-            <a key={author.uri} href={author.uri} className="mr-2 underline">
-              {author.displayName}
-            </a>
-          ))}
-        </figcaption>
-      )}
+      <img src={photo.url} alt={name} loading="lazy" referrerPolicy="no-referrer" className="aspect-4/3 w-full object-cover" />
+      <figcaption className="relative z-10 px-5 pt-3 text-sm text-muted">
+        <a href={photo.googleMapsUrl} className="underline">Photo</a>
+        {photo.authors.map((author) => (
+          <span key={author.uri}>
+            {' '}by <a href={author.uri} className="underline">{author.displayName}</a>
+          </span>
+        ))}
+      </figcaption>
     </figure>
   );
 }

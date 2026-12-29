@@ -6,8 +6,10 @@ import Loading from './components/Loading.jsx';
 import Message from './components/Message.jsx';
 import Dish from './pages/Dish.jsx';
 import Dishes from './pages/Dishes.jsx';
+import Favourites from './pages/Favourites.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
+import Restaurant from './pages/Restaurant.jsx';
 import Restaurants from './pages/Restaurants.jsx';
 import Taste from './pages/Taste.jsx';
 
@@ -58,6 +60,8 @@ export default function App() {
                 path="/dishes/:id/restaurants"
                 element={<Restaurants search={search} setSearch={setSearch} />}
               />
+              <Route path="/restaurants/:placeId" element={<Restaurant />} />
+              <Route path="/favourites" element={<Favourites />} />
             </Route>
             <Route path="*" element={<Navigate to="/login" replace />} />
           </Routes>

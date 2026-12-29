@@ -1,8 +1,10 @@
 import { Router } from 'express';
 import mongoose from 'mongoose';
 import { Dish } from '../models/Dish.js';
+import { Favourite } from '../models/Favourite.js';
+import { checkPlaceId } from '../middleware/checkPlaceId.js';
 import { requireLogin } from '../middleware/requireLogin.js';
-import { findArea, searchRestaurants } from '../services/googlePlaces.js';
+import { findArea, getRestaurantPage, searchRestaurants } from '../services/googlePlaces.js';
 import { distanceInKm, rankRestaurants } from '../services/recommendation.js';
 
 export const restaurantRoutes = Router();
@@ -45,4 +47,13 @@ restaurantRoutes.post('/search', async (req, res) => {
   }));
 
   res.json({ center, restaurants: rankRestaurants(withDistance, SEARCH_RADIUS_KM) });
+});
+
+restaurantRoutes.get('/:placeId', checkPlaceId, async (req, res) => {
+  const { placeId } = req.params;
+  const [restaurant, favourite] = await Promise.all([
+    getRestaurantPage(placeId),
+    Favourite.exists({ user: req.userId, placeId }),
+  ]);
+  res.json({ ...restaurant, isFavourite: Boolean(favourite) });
 });

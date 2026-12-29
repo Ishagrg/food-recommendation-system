@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { authRoutes } from './routes/auth.js';
 import { dishRoutes } from './routes/dishes.js';
+import { favouriteRoutes } from './routes/favourites.js';
 import { restaurantRoutes } from './routes/restaurants.js';
 import { userRoutes } from './routes/users.js';
 
@@ -25,6 +26,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/dishes', dishRoutes);
 app.use('/api/restaurants', restaurantRoutes);
+app.use('/api/favourites', favouriteRoutes);
 
 // No route matched.
 app.use((req, res) => {
