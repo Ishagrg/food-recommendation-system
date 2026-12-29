@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { authRoutes } from './routes/auth.js';
 import { dishRoutes } from './routes/dishes.js';
+import { restaurantRoutes } from './routes/restaurants.js';
 import { userRoutes } from './routes/users.js';
 
 export const app = express();
@@ -23,6 +24,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/dishes', dishRoutes);
+app.use('/api/restaurants', restaurantRoutes);
 
 // No route matched.
 app.use((req, res) => {
@@ -31,7 +33,8 @@ app.use((req, res) => {
 
 // Every error thrown in a route ends up here.
 app.use((error, req, res, next) => {
-  if (error.status && error.status < 500) {
+  // "expose" means the message is safe to show to the user.
+  if (error.expose) {
     return res.status(error.status).json({ message: error.message });
   }
   console.error(error);

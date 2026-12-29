@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import { useAuth } from './AuthContext.jsx';
 import Header from './components/Header.jsx';
@@ -7,6 +8,7 @@ import Dish from './pages/Dish.jsx';
 import Dishes from './pages/Dishes.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
+import Restaurants from './pages/Restaurants.jsx';
 import Taste from './pages/Taste.jsx';
 
 // Pages inside this route are only for logged-in users.
@@ -24,6 +26,8 @@ function LoggedOut() {
 
 export default function App() {
   const { user, loading, error } = useAuth();
+  // The last restaurant search. It lives only in memory, because Google does not allow us to store it.
+  const [search, setSearch] = useState(null);
 
   return (
     <>
@@ -50,6 +54,10 @@ export default function App() {
                 element={user?.tastes ? <Dishes /> : <Navigate to="/taste" replace />}
               />
               <Route path="/dishes/:id" element={<Dish />} />
+              <Route
+                path="/dishes/:id/restaurants"
+                element={<Restaurants search={search} setSearch={setSearch} />}
+              />
             </Route>
             <Route path="*" element={<Navigate to="/login" replace />} />
           </Routes>
